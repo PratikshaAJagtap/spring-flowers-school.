@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spring Flowers School - Welcome</title>
+  <style>
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0; padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+    }
+    /* Background image full screen */
+    body {
+      background: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px;
+    }
+    /* Overlay for better text contrast */
+    body::before {
+      content: "";
+      position: fixed;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.5);
+      z-index: 0;
+    }
+    /* Container on top */
+    .container {
+      z-index: 1;
+      max-width: 900px;
+      width: 100%;
+      background: rgba(255 255 255 / 0.1);
+      border-radius: 15px;
+      padding: 30px 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    /* Title */
+    h1 {
+      font-size: 3rem;
+      text-align: center;
+      margin: 0;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    }
+    /* TimeTable button style */
+    label.button {
+      background: #007bff;
+      color: white;
+      padding: 15px 35px;
+      font-size: 1.3rem;
+      border-radius: 40px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,123,255,0.5);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+    label.button:hover {
+      background: #0056b3;
+      box-shadow: 0 6px 20px rgba(0,86,179,0.7);
+    }
+    /* Hidden checkbox */
+    #toggle {
+      display: none;
+    }
+    /* Timetable panel */
+    #timetable {
+      max-width: 100%;
+      width: 100%;
+      margin-top: 30px;
+      background: rgba(255 255 255 / 0.9);
+      color: #333;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      overflow-x: auto;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.6s ease, opacity 0.6s ease;
+      padding: 0 20px;
+    }
+    /* Show timetable when checked */
+    #toggle:checked ~ #timetable {
+      max-height: 1000px; /* large enough */
+      opacity: 1;
+      padding: 30px 20px 40px 20px;
+    }
+    /* Timetable heading */
+    #timetable h2 {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 2rem;
+      color: #004085;
+      text-shadow: none;
+    }
+    /* Table styling */
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 700px;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 14px 20px;
+      border: 1px solid #ccc;
+      text-align: center;
+      background: white;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+      font-weight: 600;
+    }
+    tbody tr:nth-child(even) {
+      background-color: #f7f9fc;
+    }
+    tbody tr:hover {
+      background-color: #e0e7ff;
+    }
+    /* Responsive */
+    @media (max-width: 700px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+      label.button {
+        font-size: 1.1rem;
+        padding: 12px 28px;
+      }
+      table {
+        min-width: 100%;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Welcome to Spring Flowers School</h1>
+
+    <!-- Hidden checkbox toggler -->
+    <input type="checkbox" id="toggle" />
+
+    <!-- Button toggling the checkbox -->
+    <label for="toggle" class="button" role="button" aria-pressed="false" aria-controls="timetable" tabindex="0">
+      View Time Table
+    </label>
+
+    <!-- TimeTable content -->
+    <section id="timetable" aria-live="polite" aria-label="Student Time Table">
+      <h2>Student Time Table</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>9:00 - 10:00</th>
+            <th>10:00 - 11:00</th>
+            <th>11:00 - 11:15</th>
+            <th>11:15 - 12:15</th>
+            <th>12:15 - 1:00</th>
+            <th>1:00 - 2:00</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Monday</th>
+            <td>Math</td>
+            <td>Science</td>
+            <td><em>Short Break</em></td>
+            <td>English</td>
+            <td><em>Lunch Break</em></td>
+            <td>History</td>
+          </tr>
+          <tr>
+            <th>Tuesday</th>
+            <td>Geography</td>
+            <td>Math</td>
+            <td><em>Short Break</em></td>
+            <td>Computer Science</td>
+            <td><em>Lunch Break</em></td>
+            <td>Physical Education</td>
+          </tr>
+          <tr>
+            <th>Wednesday</th>
+            <td>Science</td>
+            <td>English</td>
+            <td><em>Short Break</em></td>
+            <td>Math</td>
+            <td><em>Lunch Break</em></td>
+            <td>Art</td>
+          </tr>
+          <tr>
+            <th>Thursday</th>
+            <td>History</td>
+            <td>Geography</td>
+            <td><em>Short Break</em></td>
+            <td>Science</td>
+            <td><em>Lunch Break</em></td>
+            <td>Music</td>
+          </tr>
+          <tr>
+            <th>Friday</th>
+            <td>English</td>
+            <td>Computer Science</td>
+            <td><em>Short Break</em></td>
+            <td>Math</td>
+            <td><em>Lunch Break</em></td>
+            <td>Drama</td>
+          </tr>
+          <tr>
+            <th>Saturday</th>
+            <td>Physical Education</td>
+            <td>Art</td>
+            <td><em>Short Break</em></td>
+            <td>Music</td>
+            <td><em>Lunch Break</em></td>
+            <td>Free Study</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+</body>
+</html>
